@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Sectors – CIL Construction, Fabrication & Project Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #0f2b5e;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: #0f2b5e;
+            margin-bottom: 1rem;
+        }
+        
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #64748b;
+            text-align: center;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f18f01 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 143, 1, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f18f01;
+            color: #f18f01;
+        }
+        
+        .btn-outline:hover {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f2b5e;
+        }
+        
+        .logo-text span {
+            color: #f18f01;
+        }
+        
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: #f18f01;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links > a {
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover, .nav-links > a.active {
+            color: #f18f01;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #f18f01;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a i {
+            width: 20px;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #f18f01;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-section {
+            padding: 0.5rem 0;
+        }
+        
+        .dropdown-title {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu-right {
+            left: auto;
+            right: 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f2b5e;
+        }
+        
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .cart-count {
+            background: #f18f01;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Hero Section */
+        .sectors-hero {
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sectors-hero::before {
+            content: '🏗️';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .sectors-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sectors-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 2rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f18f01;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        /* Sectors Grid */
+        .sectors-grid-section {
+            padding: 5rem 0;
+        }
+        
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .sector-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .sector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sector-image {
+            height: 200px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+        
+        .sector-content {
+            padding: 1.5rem;
+        }
+        
+        .sector-icon {
+            width: 60px;
+            height: 60px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -50px auto 0;
+            position: relative;
+            z-index: 2;
+            color: #f18f01;
+            font-size: 1.5rem;
+            border: 4px solid white;
+        }
+        
+        .sector-title {
+            text-align: center;
+            margin: 1rem 0 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .sector-description {
+            color: #64748b;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .sector-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .sector-features li {
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+        
+        .sector-features i {
+            color: #10b981;
+            width: 18px;
+        }
+        
+        .sector-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f18f01;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: #b45309;
+        }
+        
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #92400e;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0f2b5e;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3, .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #f18f01;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #f18f01;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item i {
+            color: #f18f01;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .sectors-hero h1 {
+                font-size: 2rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/logo.svg" alt="CIL Construction" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL <span>Construction</span></span>
+                        <span class="logo-tagline">Fabrication & Project Management</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="index.html" class="active">Sectors</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../shop.html">Shop</a>
+                <a href="../partners.html">Partners</a>
+                <a href="../contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#">Account <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">User Account</div>
+                            <a href="../account/login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="../account/register.html"><i class="fas fa-user-plus"></i> Create Account</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">Partner Account</div>
+                            <a href="../partner/login.html"><i class="fas fa-handshake"></i> Partner Sign In</a>
+                            <a href="../partner/register.html"><i class="fas fa-building"></i> Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="sectors-hero">
+    <div class="container">
+        <h1>Our Sectors of Expertise</h1>
+        <p>We provide professional project management, construction, and fabrication services across diverse sectors. From agribusiness to solar energy, we deliver excellence in every project.</p>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Active Sectors</div></div>
+            <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Projects Completed</div></div>
+            <div class="stat-item"><div class="stat-number">25+</div><div class="stat-label">Trusted Partners</div></div>
+            <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">Skilled Workforce</div></div>
+            <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Client Satisfaction</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTORS GRID -->
+<section class="sectors-grid-section">
+    <div class="container">
+        <div class="sectors-grid">
+            
+            <!-- Sector 1: Agribusiness Management -->
+            <div class="sector-card" onclick="location.href='agribusiness.html'">
+                <div class="sector-image"><i class="fas fa-tractor"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-tractor"></i></div>
+                    <h3 class="sector-title">Agribusiness Management</h3>
+                    <p class="sector-description">Farm construction, processing facilities, irrigation systems, and agricultural infrastructure projects.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Farm Construction</li>
+                        <li><i class="fas fa-check-circle"></i> Processing Facilities</li>
+                        <li><i class="fas fa-check-circle"></i> Irrigation Systems</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 2: Machinery & Industrial Services -->
+            <div class="sector-card" onclick="location.href='machinery.html'">
+                <div class="sector-image"><i class="fas fa-industry"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-industry"></i></div>
+                    <h3 class="sector-title">Machinery & Industrial Services</h3>
+                    <p class="sector-description">Fabrication, equipment installation, industrial projects, and machinery maintenance.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Custom Fabrication</li>
+                        <li><i class="fas fa-check-circle"></i> Equipment Installation</li>
+                        <li><i class="fas fa-check-circle"></i> Industrial Projects</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 3: Furniture Production & Supply -->
+            <div class="sector-card" onclick="location.href='furniture.html'">
+                <div class="sector-image"><i class="fas fa-couch"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-couch"></i></div>
+                    <h3 class="sector-title">Furniture Production & Supply</h3>
+                    <p class="sector-description">Custom furniture manufacturing, showroom development, and bulk supply for commercial projects.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Custom Manufacturing</li>
+                        <li><i class="fas fa-check-circle"></i> Showroom Development</li>
+                        <li><i class="fas fa-check-circle"></i> Bulk Supply</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 4: Hotel Turnaround Services -->
+            <div class="sector-card" onclick="location.href='hotel.html'">
+                <div class="sector-image"><i class="fas fa-hotel"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-hotel"></i></div>
+                    <h3 class="sector-title">Hotel Turnaround Services</h3>
+                    <p class="sector-description">Renovation, refurbishment, and complete hospitality project management.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Hotel Renovation</li>
+                        <li><i class="fas fa-check-circle"></i> Refurbishment</li>
+                        <li><i class="fas fa-check-circle"></i> Hospitality Projects</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 5: Business Facility Management -->
+            <div class="sector-card" onclick="location.href='facility.html'">
+                <div class="sector-image"><i class="fas fa-building"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-building"></i></div>
+                    <h3 class="sector-title">Business Facility Management</h3>
+                    <p class="sector-description">Commercial building maintenance, facility upgrades, and property management solutions.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Building Maintenance</li>
+                        <li><i class="fas fa-check-circle"></i> Facility Upgrades</li>
+                        <li><i class="fas fa-check-circle"></i> Property Management</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 6: Solar Energy Solutions -->
+            <div class="sector-card" onclick="location.href='solar.html'">
+                <div class="sector-image"><i class="fas fa-sun"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-sun"></i></div>
+                    <h3 class="sector-title">Solar Energy Solutions</h3>
+                    <p class="sector-description">Solar panel installation, energy systems fabrication, and renewable energy projects.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Solar Installation</li>
+                        <li><i class="fas fa-check-circle"></i> Energy Systems</li>
+                        <li><i class="fas fa-check-circle"></i> Renewable Projects</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 7: Property & Tenant Management -->
+            <div class="sector-card" onclick="location.href='property.html'">
+                <div class="sector-image"><i class="fas fa-home"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-home"></i></div>
+                    <h3 class="sector-title">Property & Tenant Management</h3>
+                    <p class="sector-description">Property development, renovation, maintenance, and tenant management services.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Property Development</li>
+                        <li><i class="fas fa-check-circle"></i> Renovation</li>
+                        <li><i class="fas fa-check-circle"></i> Tenant Management</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 8: Diaspora Asset Management -->
+            <div class="sector-card" onclick="location.href='diaspora.html'">
+                <div class="sector-image"><i class="fas fa-globe"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-globe"></i></div>
+                    <h3 class="sector-title">Diaspora Asset Management</h3>
+                    <p class="sector-description">Remote property management, construction oversight for diaspora clients.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Remote Management</li>
+                        <li><i class="fas fa-check-circle"></i> Construction Oversight</li>
+                        <li><i class="fas fa-check-circle"></i> Asset Protection</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 9: Employment & Workforce Development -->
+            <div class="sector-card" onclick="location.href='employment.html'">
+                <div class="sector-image"><i class="fas fa-briefcase"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3 class="sector-title">Employment & Workforce Development</h3>
+                    <p class="sector-description">Construction workforce training, placement services, and skills development.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Workforce Training</li>
+                        <li><i class="fas fa-check-circle"></i> Placement Services</li>
+                        <li><i class="fas fa-check-circle"></i> Skills Development</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Sector 10: Custom Fabrication -->
+            <div class="sector-card" onclick="location.href='fabrication.html'">
+                <div class="sector-image"><i class="fas fa-wrench"></i></div>
+                <div class="sector-content">
+                    <div class="sector-icon"><i class="fas fa-wrench"></i></div>
+                    <h3 class="sector-title">Custom Fabrication</h3>
+                    <p class="sector-description">Block making machines, sports courts, electric gates, and custom equipment fabrication.</p>
+                    <ul class="sector-features">
+                        <li><i class="fas fa-check-circle"></i> Block Making Machines</li>
+                        <li><i class="fas fa-check-circle"></i> Sports Courts</li>
+                        <li><i class="fas fa-check-circle"></i> Electric Gates</li>
+                    </ul>
+                    <span class="sector-link">Learn More <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Whether you need construction, fabrication, or project management services, our team is ready to deliver excellence.</p>
+        <div class="cta-buttons">
+            <a href="../contact.html" class="btn btn-primary btn-lg">Request Consultation →</a>
+            <a href="../shop.html" class="btn btn-outline btn-lg">Shop Products →</a>
+            <a href="../partner/register.html" class="btn btn-outline btn-lg">Become a Partner →</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Construction</h3>
+                <p>CIL Construction, Fabrication & Project Management is a division of Collaborative Investment Ltd, providing professional project management and material fabrication across all sectors.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="index.html">Sectors</a></li>
+                    <li><a href="../projects.html">Projects</a></li>
+                    <li><a href="../shop.html">Shop</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="../partner/register.html">Become a Partner</a></li>
+                    <li><a href="../partners.html">Our Partners</a></li>
+                    <li><a href="../partner/resources.html">Partner Resources</a></li>
+                    <li><a href="../partner/support.html">Partner Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0800 CONSTRUCT</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>construction@cilholding.ng</span></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></div>
+                <div class="contact-item"><i class="fas fa-clock"></i><span>Mon-Fri: 8am - 6pm</span></div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Construction, Fabrication & Project Management — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Cart functionality
+    let cart = [];
+    
+    function loadCart() {
+        const savedCart = localStorage.getItem('cilConstructionCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartDisplay();
+        }
+    }
+    
+    function saveCart() {
+        localStorage.setItem('cilConstructionCart', JSON.stringify(cart));
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        cartCountSpan.textContent = itemCount;
+        cartTotalSpan.textContent = `₦${total.toLocaleString()}`;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>';
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                <div style="flex:1">
+                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-size:0.8rem; color:#f18f01;">₦${item.price.toLocaleString()}</div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        <button style="width:24px; height:24px; background:#fee2e2; border:none; border-radius:4px; cursor:pointer;" onclick="removeItem('${item.name}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div style="font-weight:600;">₦${(item.price * item.quantity).toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+    
+    function updateQuantity(name, change) {
+        const item = cart.find(i => i.name === name);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+            saveCart();
+            updateCartDisplay();
+        }
+    }
+    
+    function removeItem(name) {
+        cart = cart.filter(i => i.name !== name);
+        saveCart();
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('cartOverlay');
+        cartSidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+        alert('Proceeding to checkout. Total: ₦' + cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString());
+    }
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navLinks) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Load cart on page load
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Login – CIL Construction, Fabrication & Project Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f18f01 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 143, 1, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f18f01;
+            color: #f18f01;
+        }
+        
+        .btn-outline:hover {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f2b5e;
+        }
+        
+        .logo-text span {
+            color: #f18f01;
+        }
+        
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: #f18f01;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links > a {
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover {
+            color: #f18f01;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #f18f01;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a i {
+            width: 20px;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #f18f01;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-section {
+            padding: 0.5rem 0;
+        }
+        
+        .dropdown-title {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu-right {
+            left: auto;
+            right: 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f2b5e;
+        }
+        
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .cart-count {
+            background: #f18f01;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Partner Login Container */
+        .partner-login-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+        }
+        
+        .partner-login-card {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .partner-header {
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .partner-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .partner-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        
+        .partner-form {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        
+        .form-label i {
+            color: #f18f01;
+            margin-right: 0.3rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f18f01;
+            box-shadow: 0 0 0 3px rgba(241, 143, 1, 0.1);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+            background: none;
+            border: none;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: #475569;
+        }
+        
+        .checkbox-label input {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #f18f01;
+        }
+        
+        .forgot-link {
+            color: #f18f01;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: #e07d00;
+            transform: translateY(-2px);
+        }
+        
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .divider span {
+            position: relative;
+            background: white;
+            padding: 0 1rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .partner-benefits {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .partner-benefits h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #0f2b5e;
+        }
+        
+        .partner-benefits ul {
+            list-style: none;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .partner-benefits li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .partner-benefits i {
+            color: #10b981;
+            font-size: 0.7rem;
+        }
+        
+        .register-prompt {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .register-prompt a {
+            color: #f18f01;
+            font-weight: 600;
+        }
+        
+        .demo-login {
+            margin-top: 1rem;
+        }
+        
+        .demo-btn {
+            width: 100%;
+            padding: 0.6rem;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            color: #475569;
+            transition: all 0.3s;
+        }
+        
+        .demo-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 400px;
+            width: 90%;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .modal h3 {
+            color: #0f2b5e;
+            margin-bottom: 1rem;
+        }
+        
+        .modal p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-modal {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0a2c24;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3, .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #f18f01;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #f18f01;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item i {
+            color: #f18f01;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .partner-login-card {
+                margin: 0 1rem;
+            }
+            .partner-form {
+                padding: 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/logo.svg" alt="CIL Construction" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL <span>Construction</span></span>
+                        <span class="logo-tagline">Fabrication & Project Management</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../about.html">About</a>
+                <a href="../../sectors/index.html">Sectors</a>
+                <a href="../../projects.html">Projects</a>
+                <a href="../../shop.html">Shop</a>
+                <a href="../../partners.html">Partners</a>
+                <a href="../../contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#">Account <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">User Account</div>
+                            <a href="../account/login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="../account/register.html"><i class="fas fa-user-plus"></i> Create Account</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">Partner Account</div>
+                            <a href="login.html"><i class="fas fa-handshake"></i> Partner Sign In</a>
+                            <a href="register.html"><i class="fas fa-building"></i> Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- PARTNER LOGIN SECTION -->
+<div class="partner-login-container">
+    <div class="partner-login-card">
+        <div class="partner-header">
+            <div class="partner-icon">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h2>Partner Portal</h2>
+            <p>Sign in to manage your partnership with CIL Construction</p>
+        </div>
+        
+        <div class="partner-form">
+            <div class="alert alert-danger" id="errorAlert">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorMessage">Invalid credentials</span>
+            </div>
+            
+            <div class="partner-benefits">
+                <h4><i class="fas fa-gift"></i> Partner Benefits</h4>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Access to project opportunities</li>
+                    <li><i class="fas fa-check-circle"></i> Priority support and training</li>
+                    <li><i class="fas fa-check-circle"></i> Marketing and promotional support</li>
+                    <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
+                </ul>
+            </div>
+            
+            <form id="partnerLoginForm" onsubmit="return handlePartnerLogin(event)">
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-envelope"></i> Business Email</label>
+                    <input type="email" class="form-control" id="partnerEmail" placeholder="business@company.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="partnerPassword" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link" onclick="openForgotModal()">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn-login">Sign In to Partner Portal</button>
+            </form>
+            
+            <div class="divider">
+                <span>New Partner?</span>
+            </div>
+            
+            <div class="demo-login">
+                <button class="demo-btn" onclick="demoLogin()">
+                    <i class="fas fa-chalkboard-user"></i> Try Partner Demo Account
+                </button>
+                <p style="font-size: 0.7rem; color: #64748b; margin-top: 0.5rem; text-align: center;">
+                    Experience the partner dashboard with sample data
+                </p>
+            </div>
+            
+            <div class="register-prompt">
+                Not a partner yet? <a href="register.html">Become a CIL Partner →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal" id="forgotModal">
+    <div class="modal-content">
+        <div class="modal-close" onclick="closeForgotModal()">
+            <i class="fas fa-times"></i>
+        </div>
+        <h3>Reset Partner Password</h3>
+        <p>Enter your registered business email address and we'll send you a link to reset your password.</p>
+        
+        <div class="form-group">
+            <label class="form-label">Business Email</label>
+            <input type="email" class="form-control" id="resetEmail" placeholder="business@company.com">
+        </div>
+        
+        <button class="btn-modal" onclick="sendResetLink()">Send Reset Link</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Construction</h3>
+                <p>CIL Construction, Fabrication & Project Management is a division of Collaborative Investment Ltd, providing professional project management and material fabrication across all sectors.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../about.html">About Us</a></li>
+                    <li><a href="../../sectors/index.html">Sectors</a></li>
+                    <li><a href="../../projects.html">Projects</a></li>
+                    <li><a href="../../shop.html">Shop</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="register.html">Become a Partner</a></li>
+                    <li><a href="../../partners.html">Our Partners</a></li>
+                    <li><a href="resources.html">Partner Resources</a></li>
+                    <li><a href="support.html">Partner Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0800 CONSTRUCT</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>construction@cilholding.ng</span></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></div>
+                <div class="contact-item"><i class="fas fa-clock"></i><span>Mon-Fri: 8am - 6pm</span></div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Construction, Fabrication & Project Management — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Cart functionality
+    let cart = [];
+    
+    function loadCart() {
+        const savedCart = localStorage.getItem('cilConstructionCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartDisplay();
+        }
+    }
+    
+    function saveCart() {
+        localStorage.setItem('cilConstructionCart', JSON.stringify(cart));
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        cartCountSpan.textContent = itemCount;
+        cartTotalSpan.textContent = `₦${total.toLocaleString()}`;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>';
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                <div style="flex:1">
+                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-size:0.8rem; color:#f18f01;">₦${item.price.toLocaleString()}</div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        <button style="width:24px; height:24px; background:#fee2e2; border:none; border-radius:4px; cursor:pointer;" onclick="removeItem('${item.name}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div style="font-weight:600;">₦${(item.price * item.quantity).toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+    
+    function addToCart(name, price) {
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        saveCart();
+        updateCartDisplay();
+        alert(`✅ Added "${name}" to your cart!`);
+        toggleCart();
+    }
+    
+    function updateQuantity(name, change) {
+        const item = cart.find(i => i.name === name);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+            saveCart();
+            updateCartDisplay();
+        }
+    }
+    
+    function removeItem(name) {
+        cart = cart.filter(i => i.name !== name);
+        saveCart();
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('cartOverlay');
+        cartSidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+        alert('Proceeding to checkout. Total: ₦' + cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString());
+    }
+    
+    // Demo credentials
+    const demoEmail = 'partner@cilconstruction.ng';
+    const demoPassword = 'partner123';
+    
+    function togglePassword() {
+        const passwordField = document.getElementById('partnerPassword');
+        const toggleBtn = document.querySelector('.toggle-password i');
+        
+        if (passwordField.type === 'password') {
+            passwordField.type = 'text';
+            toggleBtn.classList.remove('fa-eye-slash');
+            toggleBtn.classList.add('fa-eye');
+        } else {
+            passwordField.type = 'password';
+            toggleBtn.classList.remove('fa-eye');
+            toggleBtn.classList.add('fa-eye-slash');
+        }
+    }
+    
+    function showError(message) {
+        const alert = document.getElementById('errorAlert');
+        const errorMsg = document.getElementById('errorMessage');
+        
+        if (alert && errorMsg) {
+            errorMsg.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    }
+    
+    function handlePartnerLogin(event) {
+        event.preventDefault();
+        
+        const email = document.getElementById('partnerEmail').value;
+        const password = document.getElementById('partnerPassword').value;
+        
+        if (!email || !password) {
+            showError('Please enter both email and password.');
+            return false;
+        }
+        
+        if (email === demoEmail && password === demoPassword) {
+            alert('✅ Partner login successful!\n\nWelcome to the CIL Construction Partner Portal.\n\nYou will be redirected to your partner dashboard.');
+            window.location.href = 'dashboard.html';
+            return false;
+        }
+        
+        showError('Invalid email or password. Please try again.');
+        return false;
+    }
+    
+    function demoLogin() {
+        document.getElementById('partnerEmail').value = demoEmail;
+        document.getElementById('partnerPassword').value = demoPassword;
+        handlePartnerLogin(new Event('submit'));
+    }
+    
+    function openForgotModal() {
+        const modal = document.getElementById('forgotModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeForgotModal() {
+        const modal = document.getElementById('forgotModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    function sendResetLink() {
+        const email = document.getElementById('resetEmail').value;
+        
+        if (!email) {
+            alert('Please enter your business email address.');
+            return;
+        }
+        
+        alert(`Password reset link has been sent to ${email}. Please check your inbox.`);
+        closeForgotModal();
+        document.getElementById('resetEmail').value = '';
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+        const modal = document.getElementById('forgotModal');
+        if (event.target === modal) {
+            closeForgotModal();
+        }
+    };
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navLinks) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Load cart on page load
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>

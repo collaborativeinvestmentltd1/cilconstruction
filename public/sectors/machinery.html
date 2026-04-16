@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machinery & Industrial Services – CIL Construction, Fabrication & Project Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #0f2b5e;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: #0f2b5e;
+            margin-bottom: 1rem;
+        }
+        
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #64748b;
+            text-align: center;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f18f01 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 143, 1, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f18f01;
+            color: #f18f01;
+        }
+        
+        .btn-outline:hover {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f2b5e;
+        }
+        
+        .logo-text span {
+            color: #f18f01;
+        }
+        
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: #f18f01;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links > a {
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover, .nav-links > a.active {
+            color: #f18f01;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #f18f01;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a i {
+            width: 20px;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #f18f01;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-section {
+            padding: 0.5rem 0;
+        }
+        
+        .dropdown-title {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu-right {
+            left: auto;
+            right: 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f2b5e;
+        }
+        
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .cart-count {
+            background: #f18f01;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Hero Section */
+        .sector-hero {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c4f7a 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sector-hero::before {
+            content: '⚙️';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .sector-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sector-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Overview Section */
+        .overview-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-box {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f18f01;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #f18f01;
+            font-size: 1.8rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        /* Projects Section */
+        .projects-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            height: 180px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #f18f01;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-location {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-description {
+            font-size: 0.85rem;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .project-link {
+            color: #f18f01;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Equipment Products */
+        .products-section {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #f18f01;
+        }
+        
+        .product-title {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f18f01;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-btn {
+            padding: 0.5rem;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: #b45309;
+        }
+        
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #92400e;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0f2b5e;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3, .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #f18f01;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #f18f01;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item i {
+            color: #f18f01;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-grid,
+            .projects-grid,
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .sector-hero h1 {
+                font-size: 2rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .services-grid,
+            .projects-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .overview-stats {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/logo.svg" alt="CIL Construction" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL <span>Construction</span></span>
+                        <span class="logo-tagline">Fabrication & Project Management</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="index.html" class="active">Sectors</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../shop.html">Shop</a>
+                <a href="../partners.html">Partners</a>
+                <a href="../contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#">Account <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">User Account</div>
+                            <a href="../account/login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="../account/register.html"><i class="fas fa-user-plus"></i> Create Account</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">Partner Account</div>
+                            <a href="../partner/login.html"><i class="fas fa-handshake"></i> Partner Sign In</a>
+                            <a href="../partner/register.html"><i class="fas fa-building"></i> Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="sector-hero">
+    <div class="container">
+        <h1>Machinery & Industrial Services</h1>
+        <p>Industrial fabrication, equipment installation, machinery maintenance, and complete industrial project management.</p>
+        <div class="hero-buttons" style="margin-top: 2rem;">
+            <a href="#contact" class="btn btn-primary btn-lg">Request Industrial Service →</a>
+            <a href="#products" class="btn btn-outline btn-lg">Shop Equipment →</a>
+        </div>
+    </div>
+</section>
+
+<!-- OVERVIEW SECTION -->
+<section class="overview-section">
+    <div class="container">
+        <div class="overview-grid">
+            <div>
+                <h2>Industrial Fabrication & Machinery Services</h2>
+                <p>CIL Construction provides comprehensive industrial fabrication, equipment installation, and machinery services for manufacturing plants, processing facilities, and industrial operations across Nigeria.</p>
+                <p>From custom machinery fabrication to equipment installation and maintenance, our team delivers precision engineering solutions that keep your industrial operations running efficiently.</p>
+                <div class="overview-stats">
+                    <div class="stat-box"><div class="stat-number">25+</div><div class="stat-label">Industrial Projects</div></div>
+                    <div class="stat-box"><div class="stat-number">100+</div><div class="stat-label">Machines Fabricated</div></div>
+                    <div class="stat-box"><div class="stat-number">15+</div><div class="stat-label">Partner Manufacturers</div></div>
+                    <div class="stat-box"><div class="stat-number">100%</div><div class="stat-label">Quality Guarantee</div></div>
+                </div>
+            </div>
+            <div class="overview-image">
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border-radius: 24px; padding: 2rem; text-align: center;">
+                    <i class="fas fa-industry" style="font-size: 5rem; color: #f18f01; margin-bottom: 1rem;"></i>
+                    <p style="color: #b45309;">Precision industrial fabrication and machinery solutions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+    <div class="container">
+        <h2 style="text-align: center;">Our Industrial Services</h2>
+        <p class="section-intro" style="text-align: center; margin-left: auto; margin-right: auto;">Comprehensive industrial and machinery solutions</p>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                <h3>Custom Machinery Fabrication</h3>
+                <p>Custom fabrication of industrial machinery, production equipment, and processing machines tailored to your specifications.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-tools"></i></div>
+                <h3>Equipment Installation</h3>
+                <p>Professional installation of industrial equipment, production lines, and processing machinery.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-wrench"></i></div>
+                <h3>Machinery Maintenance</h3>
+                <p>Preventive and corrective maintenance services for all types of industrial machinery.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                <h3>Industrial Automation</h3>
+                <p>Automation solutions for production lines, control systems, and industrial processes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-charging-station"></i></div>
+                <h3>Power Solutions</h3>
+                <p>Industrial generators, solar power systems, and backup power solutions for factories.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Process Optimization</h3>
+                <p>Consulting and engineering services to optimize industrial processes and increase efficiency.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="projects-section">
+    <div class="container">
+        <h2 style="text-align: center;">Featured Industrial Projects</h2>
+        <p class="section-intro" style="text-align: center; margin-left: auto; margin-right: auto;">Successful industrial projects delivered for clients across Nigeria</p>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image"><i class="fas fa-industry"></i></div>
+                <div class="project-content">
+                    <h3 class="project-title">Feed Mill Installation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ogun State</div>
+                    <p class="project-description">Complete installation of 5-ton per hour feed mill with automated control system.</p>
+                    <span class="project-link">View Project <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image"><i class="fas fa-cogs"></i></div>
+                <div class="project-content">
+                    <h3 class="project-title">Custom Block Machine Fabrication</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Lagos</div>
+                    <p class="project-description">Fabrication of 25 manual block making machines for small-scale builders nationwide.</p>
+                    <span class="project-link">View Project <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image"><i class="fas fa-solar-panel"></i></div>
+                <div class="project-content">
+                    <h3 class="project-title">Factory Solar Installation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ikeja, Lagos</div>
+                    <p class="project-description">500kW solar power system installation for manufacturing facility.</p>
+                    <span class="project-link">View Project <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPMENT PRODUCTS -->
+<section class="products-section" id="products">
+    <div class="container">
+        <h2 style="text-align: center;">Industrial Equipment & Machinery</h2>
+        <p class="section-intro" style="text-align: center; margin-left: auto; margin-right: auto;">Quality fabricated equipment for industrial operations</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-cubes"></i></div>
+                <div class="product-title">Block Making Machine</div>
+                <div class="product-price">₦250,000</div>
+                <button class="product-btn" onclick="addToCart('Block Making Machine', 250000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-industry"></i></div>
+                <div class="product-title">Feed Mill (500kg/hr)</div>
+                <div class="product-price">₦450,000</div>
+                <button class="product-btn" onclick="addToCart('Feed Mill', 450000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-tools"></i></div>
+                <div class="product-title">Industrial Generator (20kVA)</div>
+                <div class="product-price">₦1,200,000</div>
+                <button class="product-btn" onclick="addToCart('Industrial Generator', 1200000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-water"></i></div>
+                <div class="product-title">Industrial Water Pump</div>
+                <div class="product-price">₦150,000</div>
+                <button class="product-btn" onclick="addToCart('Industrial Water Pump', 150000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-conveyor-belt"></i></div>
+                <div class="product-title">Conveyor Belt System</div>
+                <div class="product-price">₦350,000</div>
+                <button class="product-btn" onclick="addToCart('Conveyor Belt', 350000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-pallet"></i></div>
+                <div class="product-title">Industrial Pallet Rack</div>
+                <div class="product-price">₦85,000</div>
+                <button class="product-btn" onclick="addToCart('Pallet Rack', 85000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <div class="product-title">Control Panel</div>
+                <div class="product-price">₦120,000</div>
+                <button class="product-btn" onclick="addToCart('Control Panel', 120000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <div class="product-icon"><i class="fas fa-cogs"></i></div>
+                <div class="product-title">Hydraulic Press</div>
+                <div class="product-price">₦650,000</div>
+                <button class="product-btn" onclick="addToCart('Hydraulic Press', 650000)">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="../shop.html" class="btn btn-outline">View All Equipment →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section" id="contact">
+    <div class="container">
+        <h2>Ready to Optimize Your Industrial Operations?</h2>
+        <p>From custom fabrication to equipment installation, we provide complete industrial solutions.</p>
+        <div class="cta-buttons">
+            <a href="../contact.html" class="btn btn-primary btn-lg">Request Consultation →</a>
+            <a href="../shop.html" class="btn btn-outline btn-lg">Shop Equipment →</a>
+            <a href="../partner/register.html" class="btn btn-outline btn-lg">Become a Partner →</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Construction</h3>
+                <p>CIL Construction, Fabrication & Project Management is a division of Collaborative Investment Ltd, providing professional project management and material fabrication across all sectors.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="index.html">Sectors</a></li>
+                    <li><a href="../projects.html">Projects</a></li>
+                    <li><a href="../shop.html">Shop</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="../partner/register.html">Become a Partner</a></li>
+                    <li><a href="../partners.html">Our Partners</a></li>
+                    <li><a href="../partner/resources.html">Partner Resources</a></li>
+                    <li><a href="../partner/support.html">Partner Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0800 CONSTRUCT</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>construction@cilholding.ng</span></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></div>
+                <div class="contact-item"><i class="fas fa-clock"></i><span>Mon-Fri: 8am - 6pm</span></div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Construction, Fabrication & Project Management — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Cart functionality
+    let cart = [];
+    
+    function loadCart() {
+        const savedCart = localStorage.getItem('cilConstructionCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartDisplay();
+        }
+    }
+    
+    function saveCart() {
+        localStorage.setItem('cilConstructionCart', JSON.stringify(cart));
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        cartCountSpan.textContent = itemCount;
+        cartTotalSpan.textContent = `₦${total.toLocaleString()}`;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>';
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                <div style="flex:1">
+                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-size:0.8rem; color:#f18f01;">₦${item.price.toLocaleString()}</div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        <button style="width:24px; height:24px; background:#fee2e2; border:none; border-radius:4px; cursor:pointer;" onclick="removeItem('${item.name}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div style="font-weight:600;">₦${(item.price * item.quantity).toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+    
+    function addToCart(name, price) {
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        saveCart();
+        updateCartDisplay();
+        alert(`✅ Added "${name}" to your cart!`);
+        toggleCart();
+    }
+    
+    function updateQuantity(name, change) {
+        const item = cart.find(i => i.name === name);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+            saveCart();
+            updateCartDisplay();
+        }
+    }
+    
+    function removeItem(name) {
+        cart = cart.filter(i => i.name !== name);
+        saveCart();
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('cartOverlay');
+        cartSidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+        alert('Proceeding to checkout. Total: ₦' + cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString());
+    }
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navLinks) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Load cart on page load
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>

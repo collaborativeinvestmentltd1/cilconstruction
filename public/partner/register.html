@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Registration – CIL Construction, Fabrication & Project Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f18f01 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 143, 1, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f18f01;
+            color: #f18f01;
+        }
+        
+        .btn-outline:hover {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f2b5e;
+        }
+        
+        .logo-text span {
+            color: #f18f01;
+        }
+        
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: #f18f01;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links > a {
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover {
+            color: #f18f01;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #f18f01;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a i {
+            width: 20px;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #f18f01;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-section {
+            padding: 0.5rem 0;
+        }
+        
+        .dropdown-title {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu-right {
+            left: auto;
+            right: 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f2b5e;
+        }
+        
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .cart-count {
+            background: #f18f01;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Partner Registration Container */
+        .partner-register-container {
+            min-height: calc(100vh - 200px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+        }
+        
+        .partner-register-card {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .partner-header {
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .partner-header h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .partner-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .partner-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        
+        .partner-form {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        
+        .form-label i {
+            color: #f18f01;
+            margin-right: 0.3rem;
+        }
+        
+        .form-label.required::after {
+            content: '*';
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f18f01;
+            box-shadow: 0 0 0 3px rgba(241, 143, 1, 0.1);
+        }
+        
+        .input-group {
+            display: flex;
+            align-items: stretch;
+        }
+        
+        .input-group-prepend {
+            background: #f1f5f9;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            color: #475569;
+            font-weight: 500;
+        }
+        
+        .input-group .form-control {
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .file-upload {
+            border: 2px dashed #cbd5e1;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        
+        .file-upload:hover {
+            border-color: #f18f01;
+            background: #fff7ed;
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-info {
+            display: none;
+            background: #f0fdf4;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            color: #166534;
+            font-size: 0.85rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+        
+        .checkbox-group input {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #f18f01;
+        }
+        
+        .btn-register {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-register:hover {
+            background: #e07d00;
+            transform: translateY(-2px);
+        }
+        
+        .info-box {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            color: #1e40af;
+            font-size: 0.85rem;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .info-box i {
+            margin-right: 0.5rem;
+        }
+        
+        .login-prompt {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .login-prompt a {
+            color: #f18f01;
+            font-weight: 600;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0a2c24;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3, .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #f18f01;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #f18f01;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item i {
+            color: #f18f01;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .partner-register-card {
+                margin: 0 1rem;
+            }
+            .partner-form {
+                padding: 1.5rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../../index.html">
+                    <img src="../../assets/images/logo.svg" alt="CIL Construction" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL <span>Construction</span></span>
+                        <span class="logo-tagline">Fabrication & Project Management</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../../index.html">Home</a>
+                <a href="../../about.html">About</a>
+                <a href="../../sectors/index.html">Sectors</a>
+                <a href="../../projects.html">Projects</a>
+                <a href="../../shop.html">Shop</a>
+                <a href="../../partners.html">Partners</a>
+                <a href="../../contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#">Account <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">User Account</div>
+                            <a href="../account/login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="../account/register.html"><i class="fas fa-user-plus"></i> Create Account</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">Partner Account</div>
+                            <a href="login.html"><i class="fas fa-handshake"></i> Partner Sign In</a>
+                            <a href="register.html"><i class="fas fa-building"></i> Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- PARTNER REGISTRATION SECTION -->
+<div class="partner-register-container">
+    <div class="partner-register-card">
+        <div class="partner-header">
+            <div class="partner-icon">
+                <i class="fas fa-handshake"></i>
+            </div>
+            <h2>Become a CIL Partner</h2>
+            <p>Join our network of trusted manufacturers, contractors, and service providers</p>
+        </div>
+        
+        <div class="partner-form">
+            <div class="alert alert-danger" id="errorAlert">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorMessage">Please fill all required fields</span>
+            </div>
+            
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i> Partner applications are reviewed within 48 hours. You'll receive email confirmation upon approval.
+            </div>
+            
+            <form id="partnerRegisterForm" onsubmit="return handlePartnerRegister(event)">
+                <!-- Contact Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-user"></i> Contact First Name</label>
+                        <input type="text" class="form-control" id="contactFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-user"></i> Contact Last Name</label>
+                        <input type="text" class="form-control" id="contactLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required"><i class="fas fa-building"></i> Company/Business Name</label>
+                    <input type="text" class="form-control" id="companyName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-envelope"></i> Business Email</label>
+                        <input type="email" class="form-control" id="businessEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-phone"></i> Business Phone</label>
+                        <div class="input-group">
+                            <span class="input-group-prepend">+234</span>
+                            <input type="tel" class="form-control" id="businessPhone" placeholder="800 000 0000" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-tag"></i> Business Category</label>
+                        <select class="form-control" id="businessCategory" required>
+                            <option value="">Select category</option>
+                            <option value="manufacturer">Manufacturer</option>
+                            <option value="contractor">Contractor</option>
+                            <option value="supplier">Supplier/Distributor</option>
+                            <option value="service">Service Provider</option>
+                            <option value="consultant">Consultant</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-calendar-alt"></i> Years in Business</label>
+                        <select class="form-control" id="yearsInBusiness" required>
+                            <option value="">Select years</option>
+                            <option value="less1">Less than 1 year</option>
+                            <option value="1-3">1-3 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required"><i class="fas fa-briefcase"></i> Services/Products Offered</label>
+                    <textarea class="form-control" id="servicesOffered" rows="3" placeholder="Describe your products, services, and areas of expertise..." required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-map-marker-alt"></i> Business Address</label>
+                        <input type="text" class="form-control" id="businessAddress" placeholder="Street address" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">City</label>
+                        <input type="text" class="form-control" id="city" placeholder="e.g., Lagos" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required">State</label>
+                        <select class="form-control" id="state" required>
+                            <option value="">Select State</option>
+                            <option value="lagos">Lagos</option>
+                            <option value="abuja">Abuja</option>
+                            <option value="ogun">Ogun</option>
+                            <option value="oyo">Oyo</option>
+                            <option value="rivers">Rivers</option>
+                            <option value="kano">Kano</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required">Service Areas</label>
+                        <select class="form-control" id="serviceAreas" multiple>
+                            <option value="lagos">Lagos</option>
+                            <option value="abuja">Abuja</option>
+                            <option value="ogun">Ogun</option>
+                            <option value="oyo">Oyo</option>
+                            <option value="rivers">Rivers</option>
+                            <option value="kano">Kano</option>
+                            <option value="nationwide">Nationwide</option>
+                        </select>
+                        <small style="color: #64748b;">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                                <i class="fas fa-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label required"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                                <i class="fas fa-eye-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Documents Upload -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-file-pdf"></i> Company Profile / Brochure (Optional)</label>
+                    <div class="file-upload" onclick="document.getElementById('companyProfile').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload company profile</p>
+                        <small>PDF, DOC, DOCX (Max 10MB)</small>
+                        <input type="file" id="companyProfile" style="display: none;" accept=".pdf,.doc,.docx" onchange="handleFileUpload(this, 'profileInfo')">
+                    </div>
+                    <div class="file-info" id="profileInfo">File uploaded successfully</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-id-card"></i> Registration Documents (Optional)</label>
+                    <div class="file-upload" onclick="document.getElementById('regDocuments').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload registration documents</p>
+                        <small>CAC, Tax ID, etc. (PDF, JPG, PNG, Max 10MB)</small>
+                        <input type="file" id="regDocuments" style="display: none;" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="handleFileUpload(this, 'regInfo')">
+                    </div>
+                    <div class="file-info" id="regInfo">Documents uploaded successfully</div>
+                </div>
+                
+                <!-- Partnership Preferences -->
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-handshake"></i> How did you hear about us?</label>
+                    <select class="form-control" id="referralSource">
+                        <option value="">Select option</option>
+                        <option value="google">Google Search</option>
+                        <option value="social">Social Media</option>
+                        <option value="referral">Referral</option>
+                        <option value="event">Industry Event</option>
+                        <option value="cil">CIL Group Company</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="termsAgree" required>
+                    <label for="termsAgree">I agree to the <a href="#">Partner Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="marketingConsent" checked>
+                    <label for="marketingConsent">I agree to receive marketing communications and partnership opportunities</label>
+                </div>
+                
+                <div class="info-box" style="background: #fef3c7; color: #92400e; border-color: #fed7aa;">
+                    <i class="fas fa-clock"></i> Estimated review time: 24-48 hours. You'll receive email notification upon approval.
+                </div>
+                
+                <button type="submit" class="btn-register">Submit Partner Application</button>
+            </form>
+            
+            <div class="login-prompt">
+                Already have a partner account? <a href="login.html">Sign In →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Construction</h3>
+                <p>CIL Construction, Fabrication & Project Management is a division of Collaborative Investment Ltd, providing professional project management and material fabrication across all sectors.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../about.html">About Us</a></li>
+                    <li><a href="../../sectors/index.html">Sectors</a></li>
+                    <li><a href="../../projects.html">Projects</a></li>
+                    <li><a href="../../shop.html">Shop</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="register.html">Become a Partner</a></li>
+                    <li><a href="../../partners.html">Our Partners</a></li>
+                    <li><a href="resources.html">Partner Resources</a></li>
+                    <li><a href="support.html">Partner Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0800 CONSTRUCT</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>construction@cilholding.ng</span></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></div>
+                <div class="contact-item"><i class="fas fa-clock"></i><span>Mon-Fri: 8am - 6pm</span></div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Construction, Fabrication & Project Management — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Cart functionality
+    let cart = [];
+    
+    function loadCart() {
+        const savedCart = localStorage.getItem('cilConstructionCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartDisplay();
+        }
+    }
+    
+    function saveCart() {
+        localStorage.setItem('cilConstructionCart', JSON.stringify(cart));
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        cartCountSpan.textContent = itemCount;
+        cartTotalSpan.textContent = `₦${total.toLocaleString()}`;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>';
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                <div style="flex:1">
+                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-size:0.8rem; color:#f18f01;">₦${item.price.toLocaleString()}</div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        <button style="width:24px; height:24px; background:#fee2e2; border:none; border-radius:4px; cursor:pointer;" onclick="removeItem('${item.name}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div style="font-weight:600;">₦${(item.price * item.quantity).toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+    
+    function addToCart(name, price) {
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({ name, price, quantity: 1 });
+        }
+        saveCart();
+        updateCartDisplay();
+        alert(`✅ Added "${name}" to your cart!`);
+        toggleCart();
+    }
+    
+    function updateQuantity(name, change) {
+        const item = cart.find(i => i.name === name);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+            saveCart();
+            updateCartDisplay();
+        }
+    }
+    
+    function removeItem(name) {
+        cart = cart.filter(i => i.name !== name);
+        saveCart();
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('cartOverlay');
+        cartSidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+        alert('Proceeding to checkout. Total: ₦' + cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString());
+    }
+    
+    function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const icon = field.parentElement.querySelector('button i');
+        
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        } else {
+            field.type = 'password';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        }
+    }
+    
+    function handleFileUpload(input, infoId) {
+        const infoDiv = document.getElementById(infoId);
+        if (input.files.length > 0) {
+            infoDiv.style.display = 'block';
+        }
+    }
+    
+    function showError(message) {
+        const alert = document.getElementById('errorAlert');
+        const errorMsg = document.getElementById('errorMessage');
+        
+        if (alert && errorMsg) {
+            errorMsg.textContent = message;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    }
+    
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+    
+    function validatePhone(phone) {
+        const re = /^[0-9]{10,11}$/;
+        return re.test(phone);
+    }
+    
+    function handlePartnerRegister(event) {
+        event.preventDefault();
+        
+        // Get form values
+        const firstName = document.getElementById('contactFirstName').value.trim();
+        const lastName = document.getElementById('contactLastName').value.trim();
+        const company = document.getElementById('companyName').value.trim();
+        const email = document.getElementById('businessEmail').value.trim();
+        const phone = document.getElementById('businessPhone').value.trim();
+        const category = document.getElementById('businessCategory').value;
+        const years = document.getElementById('yearsInBusiness').value;
+        const services = document.getElementById('servicesOffered').value.trim();
+        const address = document.getElementById('businessAddress').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terms = document.getElementById('termsAgree').checked;
+        
+        // Validation
+        if (!firstName || !lastName || !company || !email || !phone || !category || !years || !services || !address || !city || !state || !password || !confirmPassword) {
+            showError('Please fill in all required fields.');
+            return false;
+        }
+        
+        if (!validateEmail(email)) {
+            showError('Please enter a valid business email address.');
+            return false;
+        }
+        
+        if (!validatePhone(phone)) {
+            showError('Please enter a valid phone number (10-11 digits).');
+            return false;
+        }
+        
+        if (password.length < 6) {
+            showError('Password must be at least 6 characters.');
+            return false;
+        }
+        
+        if (password !== confirmPassword) {
+            showError('Passwords do not match.');
+            return false;
+        }
+        
+        if (!terms) {
+            showError('Please agree to the Partner Terms & Conditions.');
+            return false;
+        }
+        
+        // Get selected service areas
+        const serviceAreasSelect = document.getElementById('serviceAreas');
+        const selectedAreas = Array.from(serviceAreasSelect.selectedOptions).map(opt => opt.value);
+        
+        alert(`✅ Partner application submitted successfully!\n\nThank you, ${firstName} ${lastName} from ${company}!\n\nApplication Details:\n- Business Category: ${category}\n- Years in Business: ${years}\n- Service Areas: ${selectedAreas.join(', ') || 'Not specified'}\n- Email: ${email}\n- Phone: +234${phone}\n\nYour application is being reviewed. You will receive a confirmation email at ${email} within 48 hours.\n\nOnce approved, you'll have access to the Partner Portal with:\n✓ Project opportunities\n✓ Marketing support\n✓ Dedicated account manager\n✓ Training resources`);
+        
+        // In production, redirect to success page
+        // window.location.href = 'application-success.html';
+        
+        return false;
+    }
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navLinks) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Load cart on page load
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>

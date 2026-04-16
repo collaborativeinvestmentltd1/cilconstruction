@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects – CIL Construction, Fabrication & Project Management</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #0f2b5e;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: #0f2b5e;
+            margin-bottom: 1rem;
+        }
+        
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #64748b;
+            text-align: center;
+        }
+        
+        a {
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f18f01 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(241, 143, 1, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f18f01;
+            color: #f18f01;
+        }
+        
+        .btn-outline:hover {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f2b5e;
+        }
+        
+        .logo-text span {
+            color: #f18f01;
+        }
+        
+        .logo-tagline {
+            font-size: 0.7rem;
+            color: #f18f01;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links > a {
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover, .nav-links > a.active {
+            color: #f18f01;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #f18f01;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a i {
+            width: 20px;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #f18f01;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 0.5rem 0;
+        }
+        
+        .dropdown-section {
+            padding: 0.5rem 0;
+        }
+        
+        .dropdown-title {
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        
+        .dropdown-menu-right {
+            left: auto;
+            right: 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #0f2b5e;
+        }
+        
+        /* Cart Button */
+        .cart-btn {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .cart-count {
+            background: #f18f01;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        /* Hero Section */
+        .projects-hero {
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .projects-hero::before {
+            content: '🏗️';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .projects-hero h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .projects-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem 0;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            background: #e2e8f0;
+        }
+        
+        .filter-btn.active {
+            background: #f18f01;
+            color: white;
+        }
+        
+        /* Projects Grid */
+        .projects-section {
+            padding: 4rem 0;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+        
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .project-description {
+            color: #475569;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .project-stat {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .project-stat-value {
+            font-weight: 700;
+            color: #f18f01;
+        }
+        
+        .project-stat-label {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f18f01;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0f2b5e 0%, #1e4a7a 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f18f01;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonial Section */
+        .testimonial-section {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .testimonial-card i {
+            font-size: 2rem;
+            color: #f18f01;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+        
+        .author-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: #b45309;
+        }
+        
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #92400e;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0f2b5e;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-about h3, .footer-links h4, .footer-contact h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-about p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #f18f01;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #f18f01;
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .contact-item i {
+            color: #f18f01;
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #f18f01;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Project Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .projects-hero h1 {
+                font-size: 2rem;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="assets/images/logo.svg" alt="CIL Construction" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL <span>Construction</span></span>
+                        <span class="logo-tagline">Fabrication & Project Management</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="sectors/index.html">Sectors</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="shop.html">Shop</a>
+                <a href="partners.html">Partners</a>
+                <a href="contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#">Account <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">User Account</div>
+                            <a href="account/login.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+                            <a href="account/register.html"><i class="fas fa-user-plus"></i> Create Account</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-title">Partner Account</div>
+                            <a href="partner/login.html"><i class="fas fa-handshake"></i> Partner Sign In</a>
+                            <a href="partner/register.html"><i class="fas fa-building"></i> Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Cart Sidebar -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">₦0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="projects-hero">
+    <div class="container">
+        <h1>Our Projects</h1>
+        <p>Explore our portfolio of successful projects across various sectors. From agribusiness to solar energy, we deliver excellence in every project.</p>
+    </div>
+</section>
+
+<!-- FILTER SECTION -->
+<section class="filter-section">
+    <div class="container">
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProjects('all')">All Projects</button>
+            <button class="filter-btn" onclick="filterProjects('agribusiness')">Agribusiness</button>
+            <button class="filter-btn" onclick="filterProjects('fabrication')">Fabrication</button>
+            <button class="filter-btn" onclick="filterProjects('construction')">Construction</button>
+            <button class="filter-btn" onclick="filterProjects('solar')">Solar Energy</button>
+            <button class="filter-btn" onclick="filterProjects('facility')">Facility Management</button>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS GRID -->
+<section class="projects-section">
+    <div class="container">
+        <div class="projects-grid" id="projectsGrid">
+            
+            <!-- Project 1 - Agribusiness -->
+            <div class="project-card" data-category="agribusiness" onclick="openProjectModal('poultry-farm')">
+                <div class="project-image">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <span class="project-category">Agribusiness</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Poultry Farm Construction</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ogun State, Nigeria</div>
+                    <p class="project-description">Complete construction of a 50,000-capacity poultry farm with automated feeding and climate control systems.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">50,000</div><div class="project-stat-label">Capacity</div></div>
+                        <div class="project-stat"><div class="project-stat-value">6 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Complete</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 2 - Solar Energy -->
+            <div class="project-card" data-category="solar" onclick="openProjectModal('solar-installation')">
+                <div class="project-image">
+                    <i class="fas fa-solar-panel"></i>
+                    <span class="project-category">Solar Energy</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Solar Panel Installation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ikeja, Lagos</div>
+                    <p class="project-description">500kW solar panel installation for a commercial facility with battery storage and grid integration.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">500kW</div><div class="project-stat-label">Capacity</div></div>
+                        <div class="project-stat"><div class="project-stat-value">3 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">40%</div><div class="project-stat-label">Energy Saved</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 3 - Fabrication -->
+            <div class="project-card" data-category="fabrication" onclick="openProjectModal('block-machine')">
+                <div class="project-image">
+                    <i class="fas fa-cubes"></i>
+                    <span class="project-category">Fabrication</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Block Making Machine Fabrication</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Nationwide</div>
+                    <p class="project-description">Fabrication and supply of 25 manual block making machines to small-scale builders across Nigeria.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">25</div><div class="project-stat-label">Units Supplied</div></div>
+                        <div class="project-stat"><div class="project-stat-value">2 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Satisfaction</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 4 - Construction -->
+            <div class="project-card" data-category="construction" onclick="openProjectModal('warehouse')">
+                <div class="project-image">
+                    <i class="fas fa-warehouse"></i>
+                    <span class="project-category">Construction</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Industrial Warehouse Construction</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ota, Ogun State</div>
+                    <p class="project-description">Construction of a 10,000 sqm industrial warehouse with loading bays and office spaces.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">10,000sqm</div><div class="project-stat-label">Area</div></div>
+                        <div class="project-stat"><div class="project-stat-value">8 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Complete</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 5 - Facility Management -->
+            <div class="project-card" data-category="facility" onclick="openProjectModal('office-building')">
+                <div class="project-image">
+                    <i class="fas fa-building"></i>
+                    <span class="project-category">Facility Management</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Commercial Building Renovation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</div>
+                    <p class="project-description">Complete renovation and facility upgrade of a 12-story commercial office building.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">12</div><div class="project-stat-label">Floors</div></div>
+                        <div class="project-stat"><div class="project-stat-value">4 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Complete</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 6 - Sports Court -->
+            <div class="project-card" data-category="fabrication" onclick="openProjectModal('basketball-court')">
+                <div class="project-image">
+                    <i class="fas fa-basketball-ball"></i>
+                    <span class="project-category">Fabrication</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Basketball Court Installation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Lekki, Lagos</div>
+                    <p class="project-description">Full basketball court installation with professional flooring, lighting, and seating.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">420sqm</div><div class="project-stat-label">Area</div></div>
+                        <div class="project-stat"><div class="project-stat-value">6 weeks</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">FIBA Standard</div><div class="project-stat-label">Quality</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 7 - Electric Gate -->
+            <div class="project-card" data-category="fabrication" onclick="openProjectModal('electric-gate')">
+                <div class="project-image">
+                    <i class="fas fa-gate"></i>
+                    <span class="project-category">Fabrication</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Electric Gate Installation</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ikoyi, Lagos</div>
+                    <p class="project-description">Custom electric sliding gate with remote control and intercom system for luxury estate.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">24ft</div><div class="project-stat-label">Width</div></div>
+                        <div class="project-stat"><div class="project-stat-value">3 weeks</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">Remote</div><div class="project-stat-label">Control</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 8 - Fish Farm -->
+            <div class="project-card" data-category="agribusiness" onclick="openProjectModal('fish-farm')">
+                <div class="project-image">
+                    <i class="fas fa-fish"></i>
+                    <span class="project-category">Agribusiness</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Fish Farm Construction</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Ibadan, Oyo State</div>
+                    <p class="project-description">Construction of 20 concrete fish ponds with water recirculation system and hatchery.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">20</div><div class="project-stat-label">Ponds</div></div>
+                        <div class="project-stat"><div class="project-stat-value">5 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Complete</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+            <!-- Project 9 - Furniture Showroom -->
+            <div class="project-card" data-category="construction" onclick="openProjectModal('furniture-showroom')">
+                <div class="project-image">
+                    <i class="fas fa-couch"></i>
+                    <span class="project-category">Construction</span>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Furniture Showroom Development</h3>
+                    <div class="project-location"><i class="fas fa-map-marker-alt"></i> Abuja, FCT</div>
+                    <p class="project-description">Complete development of a 2,000 sqm furniture showroom with display areas and warehouse.</p>
+                    <div class="project-stats">
+                        <div class="project-stat"><div class="project-stat-value">2,000sqm</div><div class="project-stat-label">Area</div></div>
+                        <div class="project-stat"><div class="project-stat-value">6 months</div><div class="project-stat-label">Duration</div></div>
+                        <div class="project-stat"><div class="project-stat-value">100%</div><div class="project-stat-label">Complete</div></div>
+                    </div>
+                    <span class="project-link">View Details <i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Projects Completed</div></div>
+            <div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Active Sectors</div></div>
+            <div class="stat-item"><div class="stat-number">25+</div><div class="stat-label">Trusted Partners</div></div>
+            <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Client Satisfaction</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial-section">
+    <div class="container">
+        <h2 style="text-align: center;">What Our Clients Say</h2>
+        <p class="section-intro" style="text-align: center; margin-left: auto; margin-right: auto;">Real feedback from satisfied clients</p>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"CIL Construction handled our poultry farm project professionally. They delivered on time and within budget. The quality of work exceeded our expectations."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fas fa-user"></i></div>
+                    <div class="author-info">
+                        <h4>Mr. Adebayo Ogunlesi</h4>
+                        <p>CEO, FarmPlus Nigeria</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p class="testimonial-text">"The solar installation transformed our energy costs. CIL's team was professional, efficient, and the system has been performing excellently."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"><i class="fas fa-user"></i></div>
+                    <div class="author-info">
+                        <h4>Mrs. Funke Adeyemi</h4>
+                        <p>Facility Manager, TechHub</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Your Project?</h2>
+        <p>Let us bring your vision to life with professional project management and quality construction.</p>
+        <div class="cta-buttons">
+            <a href="contact.html" class="btn btn-primary btn-lg">Request Consultation →</a>
+            <a href="shop.html" class="btn btn-outline btn-lg">Shop Products →</a>
+            <a href="partner/register.html" class="btn btn-outline btn-lg">Become a Partner →</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Construction</h3>
+                <p>CIL Construction, Fabrication & Project Management is a division of Collaborative Investment Ltd, providing professional project management and material fabrication across all sectors.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="sectors/index.html">Sectors</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Partners</h4>
+                <ul>
+                    <li><a href="partner/register.html">Become a Partner</a></li>
+                    <li><a href="partners.html">Our Partners</a></li>
+                    <li><a href="partner/resources.html">Partner Resources</a></li>
+                    <li><a href="partner/support.html">Partner Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <div class="contact-item"><i class="fas fa-phone-alt"></i><span>0800 CONSTRUCT</span></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>construction@cilholding.ng</span></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Lagos, Nigeria</span></div>
+                <div class="contact-item"><i class="fas fa-clock"></i><span>Mon-Fri: 8am - 6pm</span></div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Construction, Fabrication & Project Management — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<!-- Project Detail Modal -->
+<div class="modal" id="projectModal">
+    <div class="modal-content">
+        <div class="modal-close" onclick="closeProjectModal()"><i class="fas fa-times"></i></div>
+        <div id="modalContent">
+            <h2>Loading...</h2>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cart functionality
+    let cart = [];
+    
+    function loadCart() {
+        const savedCart = localStorage.getItem('cilConstructionCart');
+        if (savedCart) {
+            cart = JSON.parse(savedCart);
+            updateCartDisplay();
+        }
+    }
+    
+    function saveCart() {
+        localStorage.setItem('cilConstructionCart', JSON.stringify(cart));
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById('cartItems');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const cartCountSpan = document.getElementById('cartCount');
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        
+        cartCountSpan.textContent = itemCount;
+        cartTotalSpan.textContent = `₦${total.toLocaleString()}`;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<p style="text-align: center; color: #64748b; padding: 2rem;">Your cart is empty</p>';
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                <div style="flex:1">
+                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-size:0.8rem; color:#f18f01;">₦${item.price.toLocaleString()}</div>
+                    <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button style="width:24px; height:24px; background:#f1f5f9; border:none; border-radius:4px; cursor:pointer;" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        <button style="width:24px; height:24px; background:#fee2e2; border:none; border-radius:4px; cursor:pointer;" onclick="removeItem('${item.name}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div style="font-weight:600;">₦${(item.price * item.quantity).toLocaleString()}</div>
+            </div>
+        `).join('');
+    }
+    
+    function updateQuantity(name, change) {
+        const item = cart.find(i => i.name === name);
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.name !== name);
+            }
+            saveCart();
+            updateCartDisplay();
+        }
+    }
+    
+    function removeItem(name) {
+        cart = cart.filter(i => i.name !== name);
+        saveCart();
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        const cartSidebar = document.getElementById('cartSidebar');
+        const overlay = document.getElementById('cartOverlay');
+        cartSidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty.');
+            return;
+        }
+        alert('Proceeding to checkout. Total: ₦' + cart.reduce((sum, i) => sum + (i.price * i.quantity), 0).toLocaleString());
+    }
+    
+    // Filter projects
+    function filterProjects(category) {
+        const projects = document.querySelectorAll('.project-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+        
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        projects.forEach(project => {
+            if (category === 'all' || project.dataset.category === category) {
+                project.style.display = 'block';
+            } else {
+                project.style.display = 'none';
+            }
+        });
+    }
+    
+    // Project details data
+    const projectDetails = {
+        'poultry-farm': {
+            title: 'Poultry Farm Construction',
+            location: 'Ogun State, Nigeria',
+            description: 'Complete construction of a 50,000-capacity poultry farm with automated feeding and climate control systems. The project included 10 poultry houses, feed storage silos, office building, and worker quarters.',
+            scope: ['10 poultry houses', 'Feed storage silos', 'Office building', 'Worker quarters', 'Water supply system', 'Electrical installation'],
+            duration: '6 months',
+            status: 'Completed',
+            client: 'FarmPlus Nigeria Ltd'
+        },
+        'solar-installation': {
+            title: 'Solar Panel Installation',
+            location: 'Ikeja, Lagos',
+            description: '500kW solar panel installation for a commercial facility with battery storage and grid integration. The system powers 60% of the facility\'s energy needs.',
+            scope: ['500kW solar panels', 'Battery storage system', 'Grid integration', 'Monitoring system', 'Backup generator integration'],
+            duration: '3 months',
+            status: 'Completed',
+            client: 'TechHub Nigeria'
+        },
+        'block-machine': {
+            title: 'Block Making Machine Fabrication',
+            location: 'Nationwide',
+            description: 'Fabrication and supply of 25 manual block making machines to small-scale builders across Nigeria. Each machine can produce up to 500 blocks per day.',
+            scope: ['25 manual block machines', 'Training for operators', 'Maintenance manuals', 'Warranty coverage'],
+            duration: '2 months',
+            status: 'Completed',
+            client: 'Small Scale Builders Association'
+        },
+        'warehouse': {
+            title: 'Industrial Warehouse Construction',
+            location: 'Ota, Ogun State',
+            description: 'Construction of a 10,000 sqm industrial warehouse with loading bays, office spaces, and security infrastructure.',
+            scope: ['10,000 sqm warehouse', 'Loading bays', 'Office spaces', 'Security fencing', 'Parking area'],
+            duration: '8 months',
+            status: 'Completed',
+            client: 'Logistics Plus Ltd'
+        },
+        'office-building': {
+            title: 'Commercial Building Renovation',
+            location: 'Victoria Island, Lagos',
+            description: 'Complete renovation and facility upgrade of a 12-story commercial office building including HVAC, electrical, and interior finishing.',
+            scope: ['12 floors renovation', 'HVAC upgrade', 'Electrical systems', 'Interior finishing', 'Elevator modernization'],
+            duration: '4 months',
+            status: 'Completed',
+            client: 'Corporate Heights Ltd'
+        },
+        'basketball-court': {
+            title: 'Basketball Court Installation',
+            location: 'Lekki, Lagos',
+            description: 'Full basketball court installation with professional flooring, lighting, seating, and FIBA-standard equipment.',
+            scope: ['420 sqm court', 'Professional flooring', 'LED lighting', '100-seat bleachers', 'FIBA-standard equipment'],
+            duration: '6 weeks',
+            status: 'Completed',
+            client: 'Lekki Sports Complex'
+        },
+        'electric-gate': {
+            title: 'Electric Gate Installation',
+            location: 'Ikoyi, Lagos',
+            description: 'Custom electric sliding gate with remote control, intercom system, and security features for a luxury estate.',
+            scope: ['24ft sliding gate', 'Electric motor', 'Remote controls', 'Intercom system', 'Security sensors'],
+            duration: '3 weeks',
+            status: 'Completed',
+            client: 'Ikoyi Luxury Estates'
+        },
+        'fish-farm': {
+            title: 'Fish Farm Construction',
+            location: 'Ibadan, Oyo State',
+            description: 'Construction of 20 concrete fish ponds with water recirculation system, hatchery, and processing facility.',
+            scope: ['20 concrete ponds', 'Water recirculation', 'Hatchery facility', 'Processing unit', 'Feed storage'],
+            duration: '5 months',
+            status: 'Completed',
+            client: 'AquaGold Farms'
+        },
+        'furniture-showroom': {
+            title: 'Furniture Showroom Development',
+            location: 'Abuja, FCT',
+            description: 'Complete development of a 2,000 sqm furniture showroom with display areas, warehouse, and administrative offices.',
+            scope: ['2,000 sqm showroom', 'Display areas', 'Warehouse', 'Office spaces', 'Parking facility'],
+            duration: '6 months',
+            status: 'Completed',
+            client: 'CIL Furniture'
+        }
+    };
+    
+    function openProjectModal(projectId) {
+        const modal = document.getElementById('projectModal');
+        const modalContent = document.getElementById('modalContent');
+        const project = projectDetails[projectId];
+        
+        if (project) {
+            modalContent.innerHTML = `
+                <h2 style="color: #0f2b5e; margin-bottom: 1rem;">${project.title}</h2>
+                <div class="project-location" style="margin-bottom: 1rem;"><i class="fas fa-map-marker-alt"></i> ${project.location}</div>
+                <div class="project-stats" style="margin: 1rem 0;">
+                    <div class="project-stat"><div class="project-stat-value">${project.duration}</div><div class="project-stat-label">Duration</div></div>
+                    <div class="project-stat"><div class="project-stat-value">${project.status}</div><div class="project-stat-label">Status</div></div>
+                    <div class="project-stat"><div class="project-stat-value">${project.client}</div><div class="project-stat-label">Client</div></div>
+                </div>
+                <p style="color: #475569; margin-bottom: 1.5rem;">${project.description}</p>
+                <h3 style="color: #0f2b5e; margin-bottom: 0.5rem;">Project Scope</h3>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: #64748b;">
+                    ${project.scope.map(item => `<li style="margin-bottom: 0.5rem;">✓ ${item}</li>`).join('')}
+                </ul>
+                <div style="background: #fef3c7; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+                    <p style="color: #b45309;"><i class="fas fa-info-circle"></i> For more details about this project or similar services, contact our team.</p>
+                </div>
+                <div class="modal-buttons" style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="window.location.href='contact.html'">Request Similar Project</button>
+                    <button class="btn btn-outline" onclick="closeProjectModal()">Close</button>
+                </div>
+            `;
+        }
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeProjectModal() {
+        const modal = document.getElementById('projectModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navLinks) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Load cart on page load
+    document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+</body>
+</html>
